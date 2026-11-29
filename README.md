@@ -189,16 +189,40 @@ npm run check:agents
 | `/brainstorm` | Explore options and architecture before implementation |
 | `/coordinate` | Run separable research or review tasks in parallel, then synthesize |
 | `/create` | Create a feature or application with structured gates |
-| `/debug` | Perform evidence-based root-cause analysis |
+| `/debug` | Progressive layered triage, empirical verification, and 2-pass circuit breaker |
 | `/deploy` | Execute production pre-flight checks and deployment workflow |
 | `/enhance` | Safely modify an existing codebase |
 | `/orchestrate` | Plan, obtain approval, delegate to specialists, and verify |
-| `/plan` | Create a detailed implementation plan and checklist |
+| `/plan` | Create a detailed implementation plan with automated 8-point `plan-review` gate |
 | `/preview` | Manage local preview servers |
 | `/remember` | Save durable project information to memory |
 | `/status` | Summarize active work and blockers |
 | `/test` | Design and execute tests |
 | `/verify` | Prove changes by running checks instead of relying on inspection |
+
+### End-to-End SDLC Workflow Chaining
+
+Workflows are designed to chain forward cleanly across the full software and infrastructure delivery lifecycle:
+
+```text
+/brainstorm ──► /plan (plan-review) ──► /create or /enhance ──► /test ──► /verify ──► /deploy ──► /remember
+                                                                   │
+                                                                   ▼ (Failures)
+                                                                /debug (max_iterations: 2)
+```
+
+- **Discovery & Architecture:** Start with `/brainstorm` for Socratic exploration, then `/plan` for structured task breakdown.
+- **Implementation & Coordination:** Use `/create` for new modules, `/enhance` for existing code, or `/coordinate` for parallel multi-agent tasks.
+- **Verification & Bounded Debugging:** Always validate with `/test` and `/verify` before `/deploy`. When issues arise, `/debug` performs zero-overhead signal triage and enforces a strict 2-pass circuit breaker (`max_iterations: 2`) before escalating.
+- **Persistent Memory:** Use `/remember` to record durable conventions, architectural decisions, and resolved incident patterns into `.agents/memory/`.
+
+## Enterprise SRE & Infrastructure Capabilities
+
+Alongside full-stack application engineering, AG Kit supports progressive, safety-gated SRE and DevOps workflows:
+
+- **Specialist Domains:** Dedicated support for OpenShift/Kubernetes (`openshift-sre`), Linux Virtualization & Red Hat Satellite (`linux-infra-sre`), Ansible Automation, Jenkins, and Tekton pipelines.
+- **Read-Only Default & Mutation Guards:** Infrastructure diagnostics default to read-only inspection; mutating operations require explicit human approval and rollback plans.
+- **Cross-Session Incident Memory:** Resolved root causes and fixes can be persisted to `.agents/memory/issues-resolved.md` to accelerate future triage.
 
 ## Release and production gates
 
